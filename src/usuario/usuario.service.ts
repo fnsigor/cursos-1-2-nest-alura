@@ -1,6 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
-import { ListaUsuarioDTO } from "./dto/ListaUsuario.dto";
 import { UsuarioEntity } from "./usuario.entity";
 import { Repository } from "typeorm";
 import type { CriaUsuarioDTO } from "./dto/CriaUsuario.dto";
@@ -15,14 +14,8 @@ export class UsuarioService {
 
   async listaUsuarios() {
     const usuariosSalvos = await this.usuarioRepository.find()
-    const usuariosLista = usuariosSalvos.map(usuario => {
-      return new ListaUsuarioDTO(
-        usuario.id,
-        usuario.nome
-      )
-    })
 
-    return usuariosLista
+    return usuariosSalvos
   }
 
   async criaUsuario(dadosDoUsuario: CriaUsuarioDTO) {

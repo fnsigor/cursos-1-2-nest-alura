@@ -83,7 +83,8 @@ export class CriaProdutoDTO {
   @CategoriaUnica({ message: 'Já existe produto com essa categoria' })
   categoria: string;
 
-  @IsUUID(undefined, { message: 'ID de usuário inválido' })
-  @UsuarioExiste({ message: 'usuário nao existe' })
-  usuarioId: string;
+  // @IsUUID(undefined, { message: 'ID de usuário inválido' })
+  // @UsuarioExiste({ message: 'usuário nao existe' })
+  //a rota é autenticada, então esse ID vai estar no token jwt
+  // usuarioId: string;
 }

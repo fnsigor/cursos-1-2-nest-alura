@@ -1,3 +1,4 @@
+import { Exclude } from 'class-transformer'
 import { Entity, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, PrimaryGeneratedColumn } from 'typeorm'
 
 
@@ -13,6 +14,7 @@ export class UsuarioEntity {
   @Column({ name: 'email', length: 70, nullable: false, })
   email: string
 
+  @Exclude()//O exclude (precisa ser configuraod no app module) faz com que a prop não seja retornada num get
   @Column({ name: 'senha', length: 255, nullable: false, })
   senha: string
 

@@ -138,3 +138,7 @@ Podemos registrar informações relevantes sobre as requisições e respostas, a
 
 
 guards numa rota afetam so ela, guard no controller afeta todas as rotas do controller
+
+interceptors atuam antes da execução do controller  e apos a execução do controller.
+o decorator @Exclude() atua apos a execução do controller, removendo uma prop da entity antes da request chegar no client
+podemos usar esse decorator antes da declaração da entity pra excluir todas as props, então usar o decorator @Expose somente nas props que desejamos exibir

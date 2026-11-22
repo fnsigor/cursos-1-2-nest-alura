@@ -7,6 +7,7 @@ import {
   Param,
   Post,
   Put,
+  Req,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
@@ -17,7 +18,7 @@ import { ProdutoService } from './produto.service';
 import { CACHE_MANAGER, CacheInterceptor, CacheTTL } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { ProdutoEntity } from './produto.entity';
-import { AutenticacaoGuard } from '../modulos/autenticacao/autenticacao/autenticacao.guard';
+import { AutenticacaoGuard, type RequisicaoComUsuario } from '../modulos/autenticacao/autenticacao/autenticacao.guard';
 
 @UseGuards(AutenticacaoGuard)//um guard no controler afeta todas as rotas
 @Controller('produtos')
@@ -30,8 +31,13 @@ export class ProdutoController {
 
   @Post()
   //@UseGuards(AutenticacaoGuard) um guard numa rota afeta só a rota
-  async criaNovo(@Body() dadosProduto: CriaProdutoDTO) {
+  async criaNovo(
+    @Req() req: RequisicaoComUsuario,
+    @Body() dadosProduto: CriaProdutoDTO
+  ) {
+    const usuarioId = req.usuario.sub
     const produtoCadastrado = await this.produtoService.criaProduto(
+      usuarioId,
       dadosProduto,
     );
 

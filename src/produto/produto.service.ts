@@ -4,6 +4,8 @@ import { ProdutoEntity } from "./produto.entity";
 import { Repository } from "typeorm";
 import { CriaProdutoDTO } from "./dto/CriaProduto.dto";
 
+
+
 @Injectable()
 export class ProdutoService {
   constructor(
@@ -13,11 +15,11 @@ export class ProdutoService {
 
 
 
-  async criaProduto(dadosProduto: CriaProdutoDTO) {
+  async criaProduto(usuarioId: string, dadosProduto: CriaProdutoDTO) {
     const produtoEntity = new ProdutoEntity();
 
     produtoEntity.nome = dadosProduto.nome;
-    produtoEntity.usuarioId = dadosProduto.usuarioId;
+    produtoEntity.usuarioId = usuarioId;
     produtoEntity.valor = dadosProduto.valor;
     produtoEntity.quantidadeDisponivel = dadosProduto.quantidadeDisponivel;
     produtoEntity.descricao = dadosProduto.descricao;

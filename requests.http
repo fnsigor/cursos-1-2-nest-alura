@@ -43,13 +43,13 @@ Content-Type: application/json
 
 POST http://localhost:3000/produtos
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZWM4MGFmZS01NmM5LTQ4YjYtOGYyOS04MDAxY2YzNDUwYmQiLCJub21lVXN1YXJpbyI6IkppbmJlaSIsImlhdCI6MTc5NTMwMjY2NywiZXhwIjoxNzk1NTYxODY3fQ.v_4vF2lt_t01fM_N94LDecVzvY7owntN7Hezoq0xtiI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZWM4MGFmZS01NmM5LTQ4YjYtOGYyOS04MDAxY2YzNDUwYmQiLCJub21lVXN1YXJpbyI6IkppbmJlaSIsImlhdCI6MTc5NTM1Mzk1MCwiZXhwIjoxNzk1NjEzMTUwfQ.E5_IMMgEptCPNPYnaHrUKMA31aPKalnMGXlj7gZjC14
 
 {
-    "nome": "Teclado Mecânico RGB",
+    "nome": "Guitarra",
     "valor": 349,
     "quantidadeDisponivel": 25,
-    "descricao": "Teclado mecânico gamer com iluminação RGB, switches azuis e layout ABNT2.",
+    "descricao": "guitarra foda",
     # "caracteristicas": [
     #     { "nome": "Switch", "descricao": "Switch mecânico azul com feedback tátil e sonoro" },
     #     { "nome": "Iluminação", "descricao": "Retroiluminação RGB com 16 milhões de cores" },
@@ -59,15 +59,14 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZWM4MGFmZ
     #     { "url": "https://exemplo.com/imagens/teclado-frente.jpg", "descricao": "Foto frontal do teclado" },
     #     { "url": "https://exemplo.com/imagens/teclado-lado.jpg", "descricao": "Foto lateral do teclado" }
     # ],
-    "categoria": "Teclados Gamer",
-    "usuarioId": "f8e73b75-4e67-4c83-97c2-57cf323a68b0"
+    "categoria": "Teclados Gamer"
 }
 
 ###
 
 GET http://localhost:3000/produtos
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZWM4MGFmZS01NmM5LTQ4YjYtOGYyOS04MDAxY2YzNDUwYmQiLCJub21lVXN1YXJpbyI6IkppbmJlaSIsImlhdCI6MTc5NTMwMjY2NywiZXhwIjoxNzk1NTYxODY3fQ.v_4vF2lt_t01fM_N94LDecVzvY7owntN7Hezoq0xtiI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZWM4MGFmZS01NmM5LTQ4YjYtOGYyOS04MDAxY2YzNDUwYmQiLCJub21lVXN1YXJpbyI6IkppbmJlaSIsImlhdCI6MTc5NTM1Mzk1MCwiZXhwIjoxNzk1NjEzMTUwfQ.E5_IMMgEptCPNPYnaHrUKMA31aPKalnMGXlj7gZjC14
 
 
 ###
