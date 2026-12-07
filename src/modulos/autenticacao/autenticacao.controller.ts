@@ -8,8 +8,6 @@ export class AutenticacaoController {
 
   @Post('login')
   login(@Body() credenciais: AutenticaDTO) {
-
-    console.log(credenciais)
     return this.autenticacaoService.login(credenciais);
   }
 

@@ -10,9 +10,14 @@ import { ProdutoService } from "./produto.service";
 import { UsuarioExisteValidator } from "./validacao/usuario-existe.validator";
 import { UsuarioService } from "../usuario/usuario.service";
 import { UsuarioEntity } from "../usuario/usuario.entity";
+import { CustomLoggerModule } from "../modulos/logger/logger.module";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ProdutoEntity, ProdutoCaracteristicaEntity, ProdutoImagemEntity]), TypeOrmModule.forFeature([UsuarioEntity])],
+  imports: [
+    TypeOrmModule.forFeature([ProdutoEntity, ProdutoCaracteristicaEntity, ProdutoImagemEntity]), TypeOrmModule.forFeature([UsuarioEntity]),
+    CustomLoggerModule
+  ],
+
   controllers: [ProdutoController],
   providers: [
     ProdutoRepository,

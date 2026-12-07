@@ -10,11 +10,9 @@ export class UsuarioExisteValidator implements ValidatorConstraintInterface {
 
   async validate(value: any, validationArguments?: ValidationArguments): Promise<boolean> {
 
-    console.log({ value })
 
     const usuario = await this.usuarioService.buscaPorId(value)
 
-    console.log({ usuario })
 
     const usuarioExiste = usuario !== null
 

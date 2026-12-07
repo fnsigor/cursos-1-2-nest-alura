@@ -28,7 +28,6 @@ export class AutenticacaoGuard implements CanActivate {
       const payload: UsuarioPayload = await this.jwtService.verifyAsync(token)
       request.usuario = payload
     } catch (error) {
-      console.log(error)
       throw new UnauthorizedException('JWT Inválido')
     }
 
@@ -41,8 +40,6 @@ export class AutenticacaoGuard implements CanActivate {
 
 
     const [tipo, token] = request.headers.authorization?.split(' ') ?? []
-
-    console.log({ auth: [tipo, token] })
 
     return tipo === 'Bearer' ? token : undefined
   }

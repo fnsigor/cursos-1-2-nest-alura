@@ -25,8 +25,6 @@ export class AutenticacaoService {
 
     if (!usuarioFoiAutenticado) throw new UnauthorizedException('Credenciais invalidas');
 
-    console.log('user autenticado')
-
     const payload: UsuarioPayload = {
       sub: usuario.id, // subject = sujeito
       nomeUsuario: usuario.nome,

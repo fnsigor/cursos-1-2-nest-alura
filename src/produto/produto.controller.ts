@@ -19,6 +19,7 @@ import { CACHE_MANAGER, CacheInterceptor, CacheTTL } from '@nestjs/cache-manager
 import type { Cache } from 'cache-manager';
 import { ProdutoEntity } from './produto.entity';
 import { AutenticacaoGuard, type RequisicaoComUsuario } from '../modulos/autenticacao/autenticacao/autenticacao.guard';
+import { CustomLogger } from '../modulos/logger/custom-logger.service';
 
 @UseGuards(AutenticacaoGuard)//um guard no controler afeta todas as rotas
 @Controller('produtos')
@@ -26,6 +27,7 @@ export class ProdutoController {
   constructor(
     private readonly produtoRepository: ProdutoRepository,
     private readonly produtoService: ProdutoService,
+    private readonly loggerCustomizado: CustomLogger,
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) { }
 
@@ -51,7 +53,6 @@ export class ProdutoController {
   @UseInterceptors(CacheInterceptor)
   @CacheTTL(60 * 500)
   async listaTodos() {
-    console.log('lista buscada no banco')
     return this.produtoService.listaTodos();
   }
 
@@ -61,11 +62,12 @@ export class ProdutoController {
     let produto = await this.cacheManager.get<ProdutoEntity>(`produto-${id}`)
 
     if (!produto) {
-      console.log('Obtendo produto do cache!');
       produto = await this.produtoService.buscaPorId(id);
       await this.cacheManager.set(`produto-${id}`, produto);
     }
 
+    const logFormatado = this.loggerCustomizado.formataLog(produto.nome, produto.quantidadeDisponivel, produto.valor)
+    console.log(logFormatado)
     return { mensagem: 'produto achado', produto };
   }
 
